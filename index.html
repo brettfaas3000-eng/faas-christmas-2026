@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08172e" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23194d32'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f4d685'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <title>Merry Christmas &amp; Happy New Year — From the Faas Family</title>
+    <meta
+      name="description"
+      content="A 3D pop-up Whoville storybook Christmas card from Britton, Elizabeth, Little B, and Kaylie."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BsE30ijG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTVOyKv0.css">
+  </head>
+  <body class="state-closed">
+    <main class="card-viewport" id="cardViewport">
+      <!-- Crisp gentle falling snow across the entire experience -->
+      <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+      <!-- Festive sparkle, starlight & heart confetti burst layer -->
+      <canvas class="burst-canvas" id="burstCanvas" aria-hidden="true"></canvas>
+
+      <!-- Subtle floating sound toggle (bottom-left so it never crowds right-side controls) -->
+      <button
+        class="sound-toggle"
+        id="soundToggle"
+        type="button"
+        aria-label="Toggle festive chimes"
+        aria-pressed="true"
+        title="Toggle festive chimes"
+      >
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+
+      <!-- =========================================================
+           ACT 1: SEAMLESS FRAME-0 COVER -> 5s 3D POP-UP VIDEO
+           Zero CSS ribbons, zero fake seal: real Frame 0 plays directly!
+           ========================================================= -->
+      <section
+        class="cover-stage"
+        id="coverStage"
+        role="button"
+        tabindex="0"
+        aria-label="Tap to open the Faas Family 3D Pop-Up Christmas Card"
+      >
+        <video
+          id="openingVideo"
+          class="opening-video"
+          src="./art/whoville-popup-opening.mp4"
+          poster="./art/popup-first-frame.jpg"
+          playsinline
+          webkit-playsinline
+          muted
+          preload="auto"
+        ></video>
+
+        <!-- Refined hollow pulsing golden ring aligned directly over the real wax seal in Frame 0 -->
+        <div class="seal-cue-overlay" id="sealCueOverlay" aria-hidden="true">
+          <span class="seal-halo-ring"></span>
+          <span class="tap-to-open-pill">Tap to Open</span>
+        </div>
+
+        <!-- Subtle Skip button while the 5s 3D video plays -->
+        <button class="skip-video-btn" id="skipVideoBtn" type="button" aria-label="Skip opening video">
+          Skip &rarr;
+        </button>
+      </section>
+
+      <!-- =========================================================
+           CONTINUOUS UNIFIED 3D STORYBOOK SCROLL EXPERIENCE (v5)
+           ========================================================= -->
+      <article class="story book-stage" id="story" aria-hidden="true">
+        <div class="book-pages" id="bookPages">
+        <!-- =======================================================
+             HERO: UNIFIED WHOVILLE & MOUNT CRUMPIT (ZERO STICKERS!)
+             ======================================================= -->
+        <section class="scene book-page scene-hero is-active" id="sceneHero" data-page="0">
+          <div class="page-scroll-inner">
+          <!-- Midnight-starry sky header band ABOVE moon & sleigh so ZERO overlap -->
+          <header class="hero-sky-header">
+            <h1 class="hero-title">
+              Merry Christmas<br /><em>from the Faas Family</em>
+            </h1>
+          </header>
+
+          <!-- Full-bleed unified 3D diorama (Mount Crumpit, Grinch, sleigh & Faas family) -->
+          <div class="hero-art-frame">
+            <img
+              class="hero-art"
+              src="./art/v5-scene-hero.jpg"
+              alt="Mount Crumpit with the Grinch and sleigh above Whoville, with the Faas family standing together in the snowy town square"
+            />
+            <div class="hero-top-feather" aria-hidden="true"></div>
+            <div class="hero-bottom-feather" aria-hidden="true"></div>
+          </div>
+
+          <!-- Countdown pill & scroll cue cleanly BELOW the family -->
+          <div class="hero-bottom-bar">
+            <div class="countdown-pill" id="countdownPill" role="status" aria-live="polite">
+              <span class="cd-dot" aria-hidden="true">✦</span>
+              <span id="countdownText">Loading Christmas countdown…</span>
+            </div>
+          </div>
+          </div>
+          <div class="page-spine-shadow" aria-hidden="true"></div>
+          <div class="page-edge-sheen" aria-hidden="true"></div>
+        </section>
+
+        <!-- =======================================================
+             ACT 2: WHOVILLE TOWN CENTER
+             Distinct Transition: Sweeping Storybook Page-Turn from Right
+             ======================================================= -->
+        <section class="scene book-page diorama-scene scene-town" id="sceneTown" data-page="1">
+          <div class="page-scroll-inner">
+          <div class="scene-stage-shell">
+            <img
+              class="diorama-img"
+              src="./art/v5-scene-town-center.jpg"
+              alt="Whoville Town Center with Little B holding a glowing lantern, Max the pup, and the Grinch sneaking near the tree"
+              loading="eager"
+            />
+            <!-- Interactive lantern glow bloom layer -->
+            <div class="scene-fx-glow fx-lantern" id="fxLantern" aria-hidden="true"></div>
+
+            <!-- Compact speech bubbles in open sky/roofline areas (zero face overlap) -->
+            <div class="speech-bubble sb-down sb-town-littleb" id="sbTownLittleB">
+              <span class="sb-speaker">Little B</span>
+              <p>“Hands off our gifts!”</p>
+            </div>
+
+            <div class="speech-bubble sb-down sb-grinch sb-town-grinch" id="sbTownGrinch">
+              <span class="sb-speaker">The Grinch</span>
+              <p>“Just borrowing Christmas…”</p>
+            </div>
+
+            <!-- Subtle interactive engagement pill -->
+            <button class="scene-action-pill pill-lantern" id="btnLantern" type="button">
+              <span aria-hidden="true">✦</span> Tap to shine the lantern
+            </button>
+          </div>
+          </div>
+          <div class="page-spine-shadow" aria-hidden="true"></div>
+          <div class="page-edge-sheen" aria-hidden="true"></div>
+        </section>
+
+        <!-- =======================================================
+             ACT 3: COZY WHOVILLE KITCHEN
+             Distinct Transition: Frosted-Window Zoom & Golden Hearth Bloom
+             ======================================================= -->
+        <section class="scene book-page diorama-scene scene-kitchen" id="sceneKitchen" data-page="2">
+          <div class="page-scroll-inner">
+          <div class="scene-stage-shell">
+            <img
+              class="diorama-img"
+              src="./art/v5-scene-kitchen.jpg"
+              alt="Cozy Whoville kitchen with Elizabeth behind the counter holding pie and cookies while the Grinch sneaks a peek"
+              loading="eager"
+            />
+            <div class="scene-fx-glow fx-hearth" id="fxKitchenGlow" aria-hidden="true"></div>
+            <!-- Festive draped Christmas lights across upper kitchen arch & arched window -->
+            <svg class="lights-overlay kitchen-lights" id="kitchenLights" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
+              <path class="light-wire" d="M-4,56 Q55,96 122,74 T245,62 Q305,94 364,48" />
+              <path class="light-wire" d="M188,82 Q245,36 312,56 Q342,66 364,96" />
+              <path class="light-wire" d="M236,322 Q294,344 364,332" />
+              <g class="bulb-group">
+                <circle class="bulb b-gold tw-a" cx="18" cy="68" r="5.5" />
+                <circle class="bulb b-red tw-b" cx="46" cy="80" r="5.5" />
+                <circle class="bulb b-green tw-c" cx="76" cy="83" r="5.5" />
+                <circle class="bulb b-white tw-a" cx="106" cy="78" r="5" />
+                <circle class="bulb b-gold tw-b" cx="138" cy="68" r="5.5" />
+                <circle class="bulb b-red tw-c" cx="168" cy="58" r="5.5" />
+                <circle class="bulb b-green tw-a" cx="202" cy="56" r="5.5" />
+                <circle class="bulb b-white tw-b" cx="236" cy="62" r="5" />
+                <circle class="bulb b-gold tw-c" cx="270" cy="72" r="5.5" />
+                <circle class="bulb b-red tw-a" cx="304" cy="76" r="5.5" />
+                <circle class="bulb b-green tw-b" cx="336" cy="64" r="5.5" />
+                <circle class="bulb b-gold tw-c" cx="212" cy="64" r="4.8" />
+                <circle class="bulb b-white tw-a" cx="248" cy="48" r="4.8" />
+                <circle class="bulb b-red tw-b" cx="288" cy="50" r="5" />
+                <circle class="bulb b-green tw-c" cx="324" cy="62" r="5" />
+                <circle class="bulb b-gold tw-a" cx="350" cy="82" r="4.8" />
+                <circle class="bulb b-gold tw-b" cx="256" cy="330" r="4.8" />
+                <circle class="bulb b-red tw-c" cx="288" cy="337" r="4.8" />
+                <circle class="bulb b-green tw-a" cx="320" cy="338" r="4.8" />
+                <circle class="bulb b-white tw-b" cx="348" cy="334" r="4.6" />
+              </g>
+            </svg>
+
+            <!-- Compact speech bubbles below faces pointing UP (zero face overlap) -->
+            <div class="speech-bubble sb-up sb-kitchen-elizabeth" id="sbKitchenElizabeth">
+              <span class="sb-speaker">Elizabeth</span>
+              <p>“Fresh pie &amp; warm cookies!”</p>
+            </div>
+
+            <div class="speech-bubble sb-up sb-grinch sb-kitchen-grinch" id="sbKitchenGrinch">
+              <span class="sb-speaker">The Grinch</span>
+              <p>“Don’t mind if I grab a bite!”</p>
+            </div>
+
+            <button class="scene-action-pill pill-kitchen-lights" id="btnKitchenLights" type="button" aria-pressed="false">
+              <span aria-hidden="true">✦</span> Turn On the Christmas Lights
+            </button>
+          </div>
+          </div>
+          <div class="page-spine-shadow" aria-hidden="true"></div>
+          <div class="page-edge-sheen" aria-hidden="true"></div>
+        </section>
+
+        <!-- =======================================================
+             ACT 4: WHOVILLE CHRISTMAS LIVING ROOM
+             Distinct Transition: 3D Diorama Hinge-Up Tilt + Starlight Shimmer
+             ======================================================= -->
+        <section class="scene book-page diorama-scene scene-living" id="sceneLiving" data-page="3">
+          <div class="page-scroll-inner">
+          <div class="scene-stage-shell">
+            <img
+              class="diorama-img"
+              src="./art/v6-scene-living-room.jpg"
+              alt="Whoville Christmas living room with Kaylie holding up a glowing golden star, Britton with wrapped gifts, and the Grinch peeking behind the tree"
+              loading="eager"
+            />
+            <div class="scene-fx-glow fx-starlight" id="fxTreeGlow" aria-hidden="true"></div>
+            <!-- Twinkling fairy lights draped across the left Christmas tree + Kaylie's star & bare tree tip glow -->
+            <div class="tree-magic-layer" id="treeMagicLayer" aria-hidden="true">
+              <span class="star-halo-tip"></span>
+              <span class="star-halo-kaylie"></span>
+              <span class="tree-mote tm-1">✦</span>
+              <span class="tree-mote tm-2">✧</span>
+              <span class="tree-mote tm-3">✦</span>
+              <span class="tree-mote tm-4">✧</span>
+              <svg class="lights-overlay tree-lights" viewBox="0 0 360 540" preserveAspectRatio="none">
+                <path class="light-wire" d="M44,104 Q66,118 86,112" />
+                <path class="light-wire" d="M30,156 Q64,176 102,162" />
+                <path class="light-wire" d="M18,214 Q62,240 112,218" />
+                <path class="light-wire" d="M10,282 Q60,310 118,284" />
+                <path class="light-wire" d="M8,348 Q56,374 110,352" />
+                <g class="bulb-group">
+                  <circle class="bulb b-gold tw-a" cx="50" cy="108" r="4.4" />
+                  <circle class="bulb b-red tw-b" cx="68" cy="114" r="4.4" />
+                  <circle class="bulb b-white tw-c" cx="82" cy="112" r="4.2" />
+                  <circle class="bulb b-green tw-a" cx="38" cy="160" r="4.6" />
+                  <circle class="bulb b-gold tw-b" cx="60" cy="169" r="4.8" />
+                  <circle class="bulb b-red tw-c" cx="82" cy="168" r="4.6" />
+                  <circle class="bulb b-white tw-a" cx="98" cy="163" r="4.4" />
+                  <circle class="bulb b-gold tw-b" cx="26" cy="218" r="4.8" />
+                  <circle class="bulb b-red tw-c" cx="50" cy="229" r="4.8" />
+                  <circle class="bulb b-green tw-a" cx="76" cy="230" r="4.8" />
+                  <circle class="bulb b-gold tw-b" cx="102" cy="221" r="4.6" />
+                  <circle class="bulb b-white tw-c" cx="20" cy="288" r="4.8" />
+                  <circle class="bulb b-gold tw-a" cx="46" cy="298" r="5" />
+                  <circle class="bulb b-red tw-b" cx="74" cy="298" r="4.8" />
+                  <circle class="bulb b-green tw-c" cx="104" cy="288" r="4.6" />
+                  <circle class="bulb b-gold tw-a" cx="22" cy="354" r="4.8" />
+                  <circle class="bulb b-red tw-b" cx="50" cy="364" r="4.8" />
+                  <circle class="bulb b-white tw-c" cx="82" cy="360" r="4.6" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Compact speech bubbles cleanly over open bottom storybook pages (pointing UP) -->
+            <div class="speech-bubble sb-up sb-gold sb-living-kaylie" id="sbLivingKaylie">
+              <span class="sb-speaker">Kaylie</span>
+              <p>“Christmas magic!”</p>
+            </div>
+
+            <div class="speech-bubble sb-up sb-living-britton" id="sbLivingBritton">
+              <span class="sb-speaker">Britton</span>
+              <p>“From our crew to yours!”</p>
+            </div>
+
+            <button class="scene-action-pill pill-tree-lights" id="btnTreeLights" type="button" aria-pressed="false">
+              <span aria-hidden="true">✦</span> Light the Christmas Tree
+            </button>
+          </div>
+          </div>
+          <div class="page-spine-shadow" aria-hidden="true"></div>
+          <div class="page-edge-sheen" aria-hidden="true"></div>
+        </section>
+
+        <!-- =======================================================
+             ACT 5: GRAND FINALE — UNIFIED FAMILY + 3× GROWING HEART
+             Distinct Transition: Uplifting Golden Snow-Burst Rise
+             ======================================================= -->
+        <section class="scene book-page scene-finale" id="sceneFinale" data-page="4">
+          <div class="page-scroll-inner">
+          <div class="finale-art-wrap">
+            <img
+              class="finale-img"
+              src="./art/v5-scene-finale.jpg"
+              alt="The Faas family and the joyful Grinch hugging a glowing red heart in front of the Whoville Christmas tree"
+              loading="eager"
+            />
+            <div class="finale-gold-flood" id="finaleGoldFlood" aria-hidden="true"></div>
+            <!-- Finale tree twinkle lights (activate at Tap 2 & 3) -->
+            <div class="finale-tree-twinkles" id="finaleTreeTwinkles" aria-hidden="true">
+              <span class="ft-dot d1"></span>
+              <span class="ft-dot d2"></span>
+              <span class="ft-dot d3"></span>
+              <span class="ft-dot d4"></span>
+              <span class="ft-dot d5"></span>
+              <span class="ft-dot d6"></span>
+              <span class="ft-dot d7"></span>
+            </div>
+            <!-- Progressive 3D Glowing Heart directly over the Grinch's chest (1.4x -> 2.1x -> 3.0x!) -->
+            <div class="grinch-heart-overlay" id="grinchHeartOverlay" aria-hidden="true">
+              <span class="grinch-heart-aura"></span>
+              <span class="grinch-heart-core">❤</span>
+            </div>
+            <div class="finale-snow-fade" aria-hidden="true"></div>
+          </div>
+
+          <!-- Warm snowy bottom celebration area (zero overlap on faces or heart!) -->
+          <div class="finale-content">
+            <!-- Showstopper 3× Growing 3D Heart Badge -->
+            <div class="heart-payoff-box" id="heartPayoffBox">
+              <button
+                class="growing-heart-btn"
+                id="growHeartBtn"
+                type="button"
+                aria-label="Tap to grow the Grinch's heart"
+              >
+                <span class="heart-3d-orb" id="heartOrb" aria-hidden="true">❤</span>
+                <span class="heart-btn-label" id="heartBtnLabel">Tap to Grow the Grinch’s Heart</span>
+              </button>
+              <p class="heart-status-msg" id="heartStatusMsg" aria-live="polite"></p>
+            </div>
+
+            <footer class="finale-signoff">
+              <h2 class="finale-merry">Merry Christmas &amp;<br />Happy New Year!</h2>
+              <p class="finale-note">
+                May your home be filled with laughter, warm cocoa, and hearts that grow three sizes this season.
+              </p>
+              <p class="finale-sig">
+                With love,<br />
+                <strong>Britton, Elizabeth, Little B, and Kaylie</strong>
+              </p>
+
+              <button class="btn-replay" id="replayBtn" type="button">
+                &#x21BB; Replay Card
+              </button>
+            </footer>
+          </div>
+          </div>
+          <div class="page-spine-shadow" aria-hidden="true"></div>
+          <div class="page-edge-sheen" aria-hidden="true"></div>
+        </section>
+        </div>
+
+        <!-- Clean, unmistakable 3D Storybook Bottom Navigation Bar -->
+        <nav class="book-nav-bar" id="bookNavBar" aria-label="Storybook page navigation">
+          <button class="book-nav-btn nav-prev" id="prevPageBtn" type="button" disabled aria-label="Previous page">
+            &larr; Prev
+          </button>
+          <div class="book-page-indicator">
+            <div class="book-dots" id="bookDots" role="tablist" aria-label="Pages">
+              <button class="book-dot is-current" type="button" data-goto="0" aria-label="Page 1"></button>
+              <button class="book-dot" type="button" data-goto="1" aria-label="Page 2"></button>
+              <button class="book-dot" type="button" data-goto="2" aria-label="Page 3"></button>
+              <button class="book-dot" type="button" data-goto="3" aria-label="Page 4"></button>
+              <button class="book-dot" type="button" data-goto="4" aria-label="Page 5"></button>
+            </div>
+            <span class="book-page-label" id="bookPageLabel">Page 1 of 5</span>
+          </div>
+          <button class="book-nav-btn nav-next" id="nextPageBtn" type="button" aria-label="Turn to next page">
+            Turn Page &rarr;
+          </button>
+        </nav>
+      </article>
+    </main>
+
+  </body>
+</html>
