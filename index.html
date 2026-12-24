@@ -16,8 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-OBDATWtK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-JETXsvv5.css">
+    <script type="module" crossorigin src="./assets/index-DdYfx4E7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DHHHE_tC.css">
   </head>
   <body class="state-closed">
     <main class="card-viewport" id="cardViewport">
@@ -100,13 +100,23 @@
 
           <!-- Full-bleed unified 3D diorama (Mount Crumpit, Grinch, sleigh & Faas family) -->
           <div class="hero-art-frame">
-            <img
-              class="hero-art"
-              src="./art/v5-scene-hero.jpg"
-              alt="Mount Crumpit with the Grinch and sleigh above Whoville, with the Faas family standing together in the snowy town square"
-            />
+            <video
+              class="hero-art scene-video"
+              src="./art/page1-hero.mp4"
+              poster="./art/page1-hero-poster.jpg"
+              muted
+              playsinline
+              webkit-playsinline
+              loop
+              preload="auto"
+              disablepictureinpicture
+              aria-label="Mount Crumpit with the Grinch and sleigh above Whoville, with the Faas family standing together in the snowy town square"
+            ></video>
             <div class="hero-top-feather" aria-hidden="true"></div>
             <div class="hero-bottom-feather" aria-hidden="true"></div>
+            <div class="paper-bubble pb-tail-up pb-hero">
+              <p>Every Christmas in Whoville, the Grinch looks for the greatest gift to steal&mdash;and this year, we knew right away it was you.</p>
+            </div>
           </div>
 
           <!-- Countdown pill & scroll cue cleanly BELOW the family -->
@@ -119,6 +129,7 @@
           </div>
           <div class="page-spine-shadow" aria-hidden="true"></div>
           <div class="page-edge-sheen" aria-hidden="true"></div>
+          <div class="paper-craft-frame" aria-hidden="true"></div>
         </section>
 
         <!-- =======================================================
@@ -128,34 +139,26 @@
         <section class="scene book-page diorama-scene scene-town" id="sceneTown" data-page="1">
           <div class="page-scroll-inner">
           <div class="scene-stage-shell">
-            <img
-              class="diorama-img"
-              src="./art/v5-scene-town-center.jpg"
-              alt="Whoville Town Center with Little B holding a glowing lantern, Max the pup, and the Grinch sneaking near the tree"
-              loading="eager"
-            />
-            <!-- Interactive lantern glow bloom layer -->
-            <div class="scene-fx-glow fx-lantern" id="fxLantern" aria-hidden="true"></div>
-
-            <!-- Compact speech bubbles in open sky/roofline areas (zero face overlap) -->
-            <div class="speech-bubble sb-down sb-town-littleb" id="sbTownLittleB">
-              <span class="sb-speaker">Little B</span>
-              <p>“Hands off our gifts!”</p>
+            <video
+              class="diorama-img scene-video"
+              src="./art/page2-town-center.mp4"
+              poster="./art/page2-town-center-poster.jpg"
+              muted
+              playsinline
+              webkit-playsinline
+              loop
+              preload="auto"
+              disablepictureinpicture
+              aria-label="Whoville Town Center with Little B holding a glowing lantern, the antler pup, and the Grinch sneaking in with a sack"
+            ></video>
+            <div class="paper-bubble pb-tail-up pb-town">
+              <p>You bring a kind of light into our lives that makes every season feel warmer and brighter.</p>
             </div>
-
-            <div class="speech-bubble sb-down sb-grinch sb-town-grinch" id="sbTownGrinch">
-              <span class="sb-speaker">The Grinch</span>
-              <p>“Just borrowing Christmas…”</p>
-            </div>
-
-            <!-- Subtle interactive engagement pill -->
-            <button class="scene-action-pill pill-lantern" id="btnLantern" type="button">
-              <span aria-hidden="true">✦</span> Tap to shine the lantern
-            </button>
           </div>
           </div>
           <div class="page-spine-shadow" aria-hidden="true"></div>
           <div class="page-edge-sheen" aria-hidden="true"></div>
+          <div class="paper-craft-frame" aria-hidden="true"></div>
         </section>
 
         <!-- =======================================================
@@ -165,59 +168,26 @@
         <section class="scene book-page diorama-scene scene-kitchen" id="sceneKitchen" data-page="2">
           <div class="page-scroll-inner">
           <div class="scene-stage-shell">
-            <img
-              class="diorama-img"
-              src="./art/v5-scene-kitchen.jpg"
-              alt="Cozy Whoville kitchen with Elizabeth behind the counter holding pie and cookies while the Grinch sneaks a peek"
-              loading="eager"
-            />
-            <!-- Crisp draped Christmas mini-lights wire & pinpoint blinking bulbs (zero hazy wash!) -->
-            <svg class="lights-overlay kitchen-lights" id="kitchenLights" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
-              <path class="light-wire" d="M-4,56 Q55,96 122,74 T245,62 Q305,94 364,48" />
-              <path class="light-wire" d="M188,82 Q245,36 312,56 Q342,66 364,96" />
-              <path class="light-wire" d="M236,322 Q294,344 364,332" />
-              <g class="bulb-group">
-                <circle class="bulb b-gold tw-a" cx="18" cy="68" r="3.2" />
-                <circle class="bulb b-red tw-b" cx="46" cy="80" r="3.2" />
-                <circle class="bulb b-green tw-c" cx="76" cy="83" r="3.2" />
-                <circle class="bulb b-white tw-a" cx="106" cy="78" r="3.0" />
-                <circle class="bulb b-gold tw-b" cx="138" cy="68" r="3.2" />
-                <circle class="bulb b-red tw-c" cx="168" cy="58" r="3.2" />
-                <circle class="bulb b-green tw-a" cx="202" cy="56" r="3.2" />
-                <circle class="bulb b-white tw-b" cx="236" cy="62" r="3.0" />
-                <circle class="bulb b-gold tw-c" cx="270" cy="72" r="3.2" />
-                <circle class="bulb b-red tw-a" cx="304" cy="76" r="3.2" />
-                <circle class="bulb b-green tw-b" cx="336" cy="64" r="3.2" />
-                <circle class="bulb b-gold tw-c" cx="212" cy="64" r="2.8" />
-                <circle class="bulb b-white tw-a" cx="248" cy="48" r="2.8" />
-                <circle class="bulb b-red tw-b" cx="288" cy="50" r="3.0" />
-                <circle class="bulb b-green tw-c" cx="324" cy="62" r="3.0" />
-                <circle class="bulb b-gold tw-a" cx="350" cy="82" r="2.8" />
-                <circle class="bulb b-gold tw-b" cx="256" cy="330" r="2.8" />
-                <circle class="bulb b-red tw-c" cx="288" cy="337" r="2.8" />
-                <circle class="bulb b-green tw-a" cx="320" cy="338" r="2.8" />
-                <circle class="bulb b-white tw-b" cx="348" cy="334" r="2.6" />
-              </g>
-            </svg>
-
-            <!-- Compact speech bubbles below faces pointing UP (zero face overlap) -->
-            <div class="speech-bubble sb-up sb-kitchen-elizabeth" id="sbKitchenElizabeth">
-              <span class="sb-speaker">Elizabeth</span>
-              <p>“Fresh pie &amp; warm cookies!”</p>
+            <video
+              class="diorama-img scene-video"
+              src="./art/page3-kitchen.mp4"
+              poster="./art/page3-kitchen-poster.jpg"
+              muted
+              playsinline
+              webkit-playsinline
+              loop
+              preload="auto"
+              disablepictureinpicture
+              aria-label="Cozy Whoville kitchen with Elizabeth holding a warm pie while the Grinch peeks in the window"
+            ></video>
+            <div class="paper-bubble pb-tail-up pb-kitchen">
+              <p>The sweetest part of Christmas isn&rsquo;t what&rsquo;s on the table or under the tree&mdash;it&rsquo;s the warmth, kindness, and joy you share with everyone around you.</p>
             </div>
-
-            <div class="speech-bubble sb-up sb-grinch sb-kitchen-grinch" id="sbKitchenGrinch">
-              <span class="sb-speaker">The Grinch</span>
-              <p>“Don’t mind if I grab a bite!”</p>
-            </div>
-
-            <button class="scene-action-pill pill-kitchen-lights" id="btnKitchenLights" type="button" aria-pressed="false">
-              <span aria-hidden="true">✦</span> Turn On the Christmas Lights
-            </button>
           </div>
           </div>
           <div class="page-spine-shadow" aria-hidden="true"></div>
           <div class="page-edge-sheen" aria-hidden="true"></div>
+          <div class="paper-craft-frame" aria-hidden="true"></div>
         </section>
 
         <!-- =======================================================
@@ -227,59 +197,26 @@
         <section class="scene book-page diorama-scene scene-living" id="sceneLiving" data-page="3">
           <div class="page-scroll-inner">
           <div class="scene-stage-shell">
-            <img
-              class="diorama-img"
-              src="./art/v6-scene-living-room.jpg"
-              alt="Whoville Christmas living room with Kaylie holding up a glowing golden star, Britton with wrapped gifts, and the Grinch peeking behind the tree"
-              loading="eager"
-            />
-            <!-- Tight pinpoint starlight on Kaylie's star ONLY + crisp pinpoint tree bulbs (zero glow wash!) -->
-            <div class="tree-magic-layer" id="treeMagicLayer" aria-hidden="true">
-              <svg class="kaylie-star-pinpoint" viewBox="0 0 36 36" aria-hidden="true">
-                <path d="M18 1 L20.4 15.6 L35 18 L20.4 20.4 L18 35 L15.6 20.4 L1 18 L15.6 15.6 Z" fill="#fff9d6" />
-              </svg>
-              <svg class="lights-overlay tree-lights" viewBox="0 0 360 540" preserveAspectRatio="none">
-                <g class="bulb-group">
-                  <circle class="bulb b-gold tw-a" cx="52" cy="108" r="2.6" />
-                  <circle class="bulb b-red tw-b" cx="68" cy="116" r="2.6" />
-                  <circle class="bulb b-white tw-c" cx="80" cy="112" r="2.4" />
-                  <circle class="bulb b-green tw-a" cx="38" cy="160" r="2.6" />
-                  <circle class="bulb b-gold tw-b" cx="60" cy="169" r="2.8" />
-                  <circle class="bulb b-red tw-c" cx="82" cy="168" r="2.6" />
-                  <circle class="bulb b-white tw-a" cx="96" cy="162" r="2.4" />
-                  <circle class="bulb b-gold tw-b" cx="26" cy="218" r="2.8" />
-                  <circle class="bulb b-red tw-c" cx="50" cy="229" r="2.8" />
-                  <circle class="bulb b-green tw-a" cx="76" cy="230" r="2.6" />
-                  <circle class="bulb b-gold tw-b" cx="98" cy="221" r="2.6" />
-                  <circle class="bulb b-white tw-c" cx="22" cy="288" r="2.6" />
-                  <circle class="bulb b-gold tw-a" cx="46" cy="298" r="2.8" />
-                  <circle class="bulb b-red tw-b" cx="74" cy="298" r="2.6" />
-                  <circle class="bulb b-green tw-c" cx="96" cy="288" r="2.6" />
-                  <circle class="bulb b-gold tw-a" cx="24" cy="354" r="2.6" />
-                  <circle class="bulb b-red tw-b" cx="50" cy="364" r="2.6" />
-                  <circle class="bulb b-white tw-c" cx="78" cy="360" r="2.4" />
-                </g>
-              </svg>
+            <video
+              class="diorama-img scene-video"
+              src="./art/page4-living-room.mp4"
+              poster="./art/page4-living-room-poster.jpg"
+              muted
+              playsinline
+              webkit-playsinline
+              loop
+              preload="auto"
+              disablepictureinpicture
+              aria-label="Whoville living room with Kaylie and her golden star, Britton carrying wrapped gifts, and the Grinch beside the tree"
+            ></video>
+            <div class="paper-bubble pb-tail-up pb-living">
+              <p>Not even the Grinch could take away what we&rsquo;re most grateful for&mdash;because having you in our lives is the real gift.</p>
             </div>
-
-            <!-- Compact speech bubbles cleanly over open bottom storybook pages (pointing UP) -->
-            <div class="speech-bubble sb-up sb-gold sb-living-kaylie" id="sbLivingKaylie">
-              <span class="sb-speaker">Kaylie</span>
-              <p>“Christmas magic!”</p>
-            </div>
-
-            <div class="speech-bubble sb-up sb-living-britton" id="sbLivingBritton">
-              <span class="sb-speaker">Britton</span>
-              <p>“From our crew to yours!”</p>
-            </div>
-
-            <button class="scene-action-pill pill-tree-lights" id="btnTreeLights" type="button" aria-pressed="false">
-              <span aria-hidden="true">✦</span> Light the Christmas Tree
-            </button>
           </div>
           </div>
           <div class="page-spine-shadow" aria-hidden="true"></div>
           <div class="page-edge-sheen" aria-hidden="true"></div>
+          <div class="paper-craft-frame" aria-hidden="true"></div>
         </section>
 
         <!-- =======================================================
@@ -289,12 +226,18 @@
         <section class="scene book-page scene-finale" id="sceneFinale" data-page="4">
           <div class="page-scroll-inner">
           <div class="finale-art-wrap">
-            <img
-              class="finale-img"
-              src="./art/v5-scene-finale.jpg"
-              alt="The Faas family and the joyful Grinch hugging a glowing red heart in front of the Whoville Christmas tree"
-              loading="eager"
-            />
+            <video
+              class="finale-img scene-video"
+              src="./art/page5-finale.mp4"
+              poster="./art/page5-finale-poster.jpg"
+              muted
+              playsinline
+              webkit-playsinline
+              loop
+              preload="auto"
+              disablepictureinpicture
+              aria-label="The Faas family and the joyful Grinch hugging a glowing red heart in front of the Whoville Christmas tree"
+            ></video>
             <div class="finale-gold-flood" id="finaleGoldFlood" aria-hidden="true"></div>
             <!-- Finale tree twinkle lights (activate at Tap 2 & 3) -->
             <div class="finale-tree-twinkles" id="finaleTreeTwinkles" aria-hidden="true">
@@ -332,13 +275,9 @@
 
             <footer class="finale-signoff">
               <h2 class="finale-merry">Merry Christmas &amp;<br />Happy New Year!</h2>
-              <p class="finale-note">
-                May your home be filled with laughter, warm cocoa, and hearts that grow three sizes this season.
-              </p>
-              <p class="finale-sig">
-                With love,<br />
-                <strong>Britton, Elizabeth, Little B, and Kaylie</strong>
-              </p>
+              <div class="paper-bubble pb-finale">
+                <p class="finale-note">Our hearts grew three sizes just having you in our story. With love, Britton, Elizabeth, Little B &amp; Kaylie.</p>
+              </div>
 
               <button class="btn-replay" id="replayBtn" type="button">
                 &#x21BB; Replay Card
@@ -348,6 +287,7 @@
           </div>
           <div class="page-spine-shadow" aria-hidden="true"></div>
           <div class="page-edge-sheen" aria-hidden="true"></div>
+          <div class="paper-craft-frame" aria-hidden="true"></div>
         </section>
         </div>
 
