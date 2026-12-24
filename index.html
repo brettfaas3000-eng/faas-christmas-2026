@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1d16" />
-    <!-- faas-christmas-card v8 -->
+    <!-- faas-christmas-card v8 fullscreen -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23194d32'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f4d685'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
     <title>Merry Christmas &amp; Happy New Year — From the Faas Family</title>
     <meta
@@ -22,8 +22,8 @@
     <link rel="preload" as="image" href="./art/page3-v8-poster.jpg" />
     <link rel="preload" as="image" href="./art/page4-v8-poster.jpg" />
     <link rel="preload" as="image" href="./art/page5-v8-poster.jpg" />
-    <script type="module" crossorigin src="./assets/index-DUvPRvPT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BFgZpv3S.css">
+    <script type="module" crossorigin src="./assets/index-Zq2Effq-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cp3xVYkm.css">
   </head>
   <body class="state-closed">
     <main class="card-viewport" id="cardViewport">
@@ -72,7 +72,27 @@
            v8: FULL-SCREEN HANDCRAFTED PAPER POP-UP PAGES
            9:16 artwork on top, tactile cream caption strip strictly BELOW it.
            ========================================================= -->
-      <article class="story book-stage" id="story" aria-hidden="true" data-version="v8">
+      <article class="story book-stage" id="story" aria-hidden="true" data-version="v8-fullscreen">
+      <!-- Subtle floating sound toggle (bottom-left so it never crowds right-side controls) -->
+      <button
+        class="sound-toggle"
+        id="soundToggle"
+        type="button"
+        aria-label="Toggle festive chimes"
+        aria-pressed="true"
+        title="Toggle festive chimes"
+      >
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
         <div class="book-pages" id="bookPages">
         <section class="book-page scene-hero is-active" id="sceneHero" data-page="0" aria-label="Page 1 of 5">
           <div class="page-column">
@@ -96,9 +116,9 @@
             </div>
             <div class="caption-stage">
               <div class="caption-strip">
-                <span class="caption-tab" aria-hidden="true"></span>
-                <p class="caption-text">Every Christmas in Whoville, the Grinch looks for the greatest gift to steal&mdash;and this year, we knew right away it was you.</p>
-                <p class="caption-countdown" id="countdownText" role="status" aria-live="polite">Loading Christmas countdown&hellip;</p>
+                
+                <p class="caption-text">The Grinch hunts for the greatest gift&mdash;this year, we knew it was you.</p>
+                
               </div>
             </div>
           </div>
@@ -126,8 +146,8 @@
             </div>
             <div class="caption-stage">
               <div class="caption-strip">
-                <span class="caption-tab" aria-hidden="true"></span>
-                <p class="caption-text">You bring a kind of light into our lives that makes every season feel warmer and brighter.</p>
+                
+                <p class="caption-text">Not in the ribbons or lights&mdash;the real magic of Christmas is you.</p>
                 
               </div>
             </div>
@@ -156,8 +176,8 @@
             </div>
             <div class="caption-stage">
               <div class="caption-strip">
-                <span class="caption-tab" aria-hidden="true"></span>
-                <p class="caption-text">The sweetest part of Christmas isn&rsquo;t what&rsquo;s on the table or under the tree&mdash;it&rsquo;s the warmth, kindness, and joy you share with everyone around you.</p>
+                
+                <p class="caption-text">Every laugh and warm moment is sweeter with you in it.</p>
                 
               </div>
             </div>
@@ -186,8 +206,8 @@
             </div>
             <div class="caption-stage">
               <div class="caption-strip">
-                <span class="caption-tab" aria-hidden="true"></span>
-                <p class="caption-text">Not even the Grinch could take away what we&rsquo;re most grateful for&mdash;because having you in our lives is the real gift.</p>
+                
+                <p class="caption-text">He tried to take the brightest star&mdash;until he saw it was you.</p>
                 
               </div>
             </div>
@@ -216,8 +236,8 @@
             </div>
             <div class="caption-stage">
               <div class="caption-strip caption-finale">
-                <span class="caption-tab" aria-hidden="true"></span>
-                <p class="caption-text"><span class="finale-merry">Merry Christmas &amp; Happy New Year!</span> Our hearts grew three sizes just having you in our story.<br /><span class="finale-sign">With love, Britton, Elizabeth, Little B, and Kaylie.</span></p>
+                
+                <p class="caption-text"><span class="finale-merry">Merry Christmas &amp; Happy New Year!</span><span class="finale-line">Our hearts grew three sizes having you in our story.</span><span class="finale-sign">&mdash; Britton, Elizabeth, Little B &amp; Kaylie</span></p>
                 
               </div>
             </div>
@@ -228,7 +248,7 @@
         <!-- Compact paper navigation bar -->
         <nav class="book-nav-bar" id="bookNavBar" aria-label="Storybook page navigation">
           <button class="book-nav-btn nav-prev" id="prevPageBtn" type="button" disabled aria-label="Previous page">
-            &larr; Prev
+            <span aria-hidden="true">&lsaquo;</span>
           </button>
           <div class="book-page-indicator">
             <div class="book-dots" id="bookDots" role="tablist" aria-label="Pages">
@@ -238,30 +258,10 @@
               <button class="book-dot" type="button" data-goto="3" aria-label="Page 4"></button>
               <button class="book-dot" type="button" data-goto="4" aria-label="Page 5"></button>
             </div>
-            <span class="book-page-label" id="bookPageLabel">Page 1 of 5</span>
+            <span class="book-page-label sr-only" id="bookPageLabel">Page 1 of 5</span>
           </div>
-      <!-- Subtle floating sound toggle (bottom-left so it never crowds right-side controls) -->
-      <button
-        class="sound-toggle"
-        id="soundToggle"
-        type="button"
-        aria-label="Toggle festive chimes"
-        aria-pressed="true"
-        title="Toggle festive chimes"
-      >
-        <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
           <button class="book-nav-btn nav-next" id="nextPageBtn" type="button" aria-label="Turn to next page">
-            Turn Page &rarr;
+            <span aria-hidden="true" class="nav-glyph">&rsaquo;</span>
           </button>
         </nav>
       </article>
